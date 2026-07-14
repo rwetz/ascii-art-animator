@@ -129,7 +129,15 @@ export function exportAnsiFile(frames: Frame[], cols: number, rows: number, fps:
 
   for (const frame of frames) {
     const ansi = frameToAnsiString(frame.cells, cols, rows);
-    const escaped = ansi.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$/g, "\\$");
+    // The frame is embedded in a single-quoted printf FORMAT string, so:
+    // backslashes and % are format-significant, a raw ESC byte becomes a
+    // readable \033, and a single quote must break out of the quoting
+    // ('\''). $ and ` are literal inside single quotes — leave them alone.
+    const escaped = ansi
+      .replace(/\\/g, "\\\\")
+      .replace(/%/g, "%%")
+      .replace(/\x1b/g, "\\033")
+      .replace(/'/g, "'\\''");
     script += `  printf '\\033[H${escaped}'\n`;
     script += `  sleep ${(delayMs / 1000).toFixed(3)}\n`;
   }
