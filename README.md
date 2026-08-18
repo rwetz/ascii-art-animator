@@ -4,7 +4,7 @@
 
 # ASCII Art Animator
 
-A desktop app for creating ASCII art animations — frame by frame, with a timeline, playback, and export to GIF, ANSI shell script, or self-running Rust binary.
+A desktop app for creating ASCII art animations, frame by frame, with a timeline, playback, and export to GIF, ANSI shell script, or self-running Rust binary.
 
 Built with Tauri 2 + React + TypeScript.
 
@@ -25,19 +25,19 @@ Grab the installer for your platform from [Releases](https://github.com/rwetz/as
 
 ## Features
 
-- **Monospace grid canvas** — click or drag to place characters
-- **Pencil, eraser, and flood-fill tools** — keyboard shortcuts `P` / `E` / `F`
-- **Undo / redo** — `Ctrl+Z` / `Ctrl+Shift+Z` (or `Ctrl+Y`), 50-step history
-- **Character palette** — pick any ASCII character or type one directly
-- **ANSI color picker** — 16 foreground colors per cell
-- **Frame timeline** — add, duplicate, delete, and reorder frames
-- **Playback** — loop with adjustable FPS
-- **Onion skinning** — previous frame ghosted at reduced opacity
-- **Export to GIF** — animated GIF rendered in-browser, no server needed
-- **Export to ANSI shell script** — self-running `.sh` that plays the animation in a terminal
-- **Export to Rust source** — compile with `rustc animation.rs -o anim && ./anim`
-- **Save / open projects** — `.aaa` project files (JSON)
-- **Welcome screen** — with ASCII mandala art
+- **Monospace grid canvas**: click or drag to place characters
+- **Pencil, eraser, and flood-fill tools**: keyboard shortcuts `P` / `E` / `F`
+- **Undo / redo**: `Ctrl+Z` / `Ctrl+Shift+Z` (or `Ctrl+Y`), 50-step history
+- **Character palette**: pick any ASCII character or type one directly
+- **ANSI color picker**: 16 foreground colors per cell
+- **Frame timeline**: add, duplicate, delete, and reorder frames
+- **Playback**: loop with adjustable FPS
+- **Onion skinning**: previous frame ghosted at reduced opacity
+- **Export to GIF**: animated GIF rendered in-browser, no server needed
+- **Export to ANSI shell script**: self-running `.sh` that plays the animation in a terminal
+- **Export to Rust source**: compile with `rustc animation.rs -o anim && ./anim`
+- **Save / open projects**: `.aaa` project files (JSON)
+- **Welcome screen** with ASCII mandala art
 
 ---
 
@@ -89,3 +89,7 @@ Projects save as `.aaa` files (plain JSON):
   ]
 }
 ```
+
+## License
+
+[MIT](LICENSE).
